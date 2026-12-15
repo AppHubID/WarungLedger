@@ -1,0 +1,124 @@
+/* ========== WATERMARK SYSTEM ========== */
+
+/* Background watermark pattern pada dashboard */
+.page#page-dashboard::before{
+  content:'AppHub Nusantara';
+  position:absolute;top:40%;left:50%;
+  transform:translate(-50%,-50%) rotate(-18deg);
+  font-size:64px;font-weight:800;
+  color:rgba(14,90,60,.035);
+  letter-spacing:2px;white-space:nowrap;
+  pointer-events:none;user-select:none;
+  z-index:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+.page#page-dashboard{position:relative}
+.page#page-dashboard > *{position:relative;z-index:1}
+
+/* Watermark pada laporan */
+.report-watermark{
+  position:relative;
+}
+.report-watermark::after{
+  content:'WarungLedger · Demo · AppHub Nusantara';
+  position:absolute;bottom:8px;right:12px;
+  font-size:9.5px;color:var(--text-muted);
+  opacity:.5;letter-spacing:.3px;
+  pointer-events:none;
+}
+
+/* Watermark pada modal transaksi */
+.modal-body .form-watermark{
+  text-align:center;font-size:9.5px;color:var(--text-muted);
+  opacity:.45;margin-top:10px;letter-spacing:.3px;
+}
+
+/* Watermark pada grafik (sudah ada inline) */
+.chart-card .watermark-inline{
+  position:absolute;bottom:8px;right:12px;
+  font-size:9.5px;color:var(--text-muted);
+  opacity:.55;letter-spacing:.3px;
+  pointer-events:none;
+}
+
+/* Watermark pada kartu statistik */
+.stat-card::after{
+  content:'WL';
+  position:absolute;bottom:6px;right:8px;
+  font-size:9px;font-weight:800;color:var(--text-muted);
+  opacity:.18;letter-spacing:.5px;
+  pointer-events:none;
+}
+
+/* Footer branding link styling */
+.link-strong{
+  color:var(--primary)!important;
+  font-weight:600;
+  cursor:pointer;
+}
+.link-strong:hover{
+  text-decoration:underline;
+}
+
+/* Badge demo pada topbar */
+.demo-badge{
+  position:relative;
+}
+.demo-badge::before{
+  content:'●';
+  color:var(--gold);
+  margin-right:4px;
+  font-size:8px;
+  vertical-align:middle;
+}
+
+/* Running notification */
+.running-notif{
+  box-shadow:0 2px 8px rgba(14,90,60,.15);
+}
+
+/* Error page branding */
+.error-branding span{
+  position:relative;
+  padding:0 8px;
+}
+.error-branding span:first-child::after{
+  content:'•';
+  position:absolute;right:-4px;color:var(--text-muted);
+}
+
+/* Settings demo info box */
+.demo-info-box{
+  position:relative;
+  overflow:hidden;
+}
+.demo-info-box::before{
+  content:'DEMO';
+  position:absolute;top:8px;right:10px;
+  font-size:9px;font-weight:800;
+  color:var(--gold);
+  opacity:.35;letter-spacing:.8px;
+}
+
+/* Sidebar footer */
+.sidebar-footer{
+  position:relative;
+}
+.sidebar-footer::before{
+  content:'';
+  position:absolute;top:0;left:16px;right:16px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),transparent);
+}
+
+/* Cashflow history watermark */
+#cf-history{
+  position:relative;
+}
+#cf-history::after{
+  content:'AppHub Nusantara · Demo';
+  position:absolute;bottom:4px;right:8px;
+  font-size:9px;color:var(--text-muted);
+  opacity:.4;letter-spacing:.3px;
+  pointer-events:none;
+}
