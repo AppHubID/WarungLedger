@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WarungLedger — Kelola Keuangan Usaha dengan Mudah</title>
+<meta name="description" content="WarungLedger adalah aplikasi pembukuan digital sederhana untuk usaha kecil. Catat pemasukan, pengeluaran, pantau saldo kas, dan lihat laporan keuangan usaha Anda.">
+<meta name="theme-color" content="#0e5a3c">
+<meta name="author" content="AppHub Nusantara">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+
+<meta property="og:title" content="WarungLedger — Kelola Keuangan Usaha dengan Mudah">
+<meta property="og:description" content="Aplikasi pembukuan digital untuk warung, toko, dan usaha kecil. Demo gratis dari AppHub Nusantara.">
+<meta property="og:image" content="assets/img/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WarungLedger — Kelola Keuangan Usaha dengan Mudah">
+<meta name="twitter:description" content="Aplikasi pembukuan digital untuk warung, toko, dan usaha kecil. Demo gratis dari AppHub Nusantara.">
+<meta name="twitter:image" content="assets/img/og-image.png">
+
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/watermark.css">
+</head>
+<body>
+
+<div class="running-notif" aria-hidden="true">
+  <div class="running-track">
+    <span>Website dibuat oleh AppHub Nusantara • Hanya Demo</span>
+    <span>Website dibuat oleh AppHub Nusantara • Hanya Demo</span>
+    <span>Website dibuat oleh AppHub Nusantara • Hanya Demo</span>
+    <span>Website dibuat oleh AppHub Nusantara • Hanya Demo</span>
+  </div>
+</div>
+
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <img src="assets/img/logo.png" alt="WarungLedger" class="brand-logo">
+      <div class="brand-text">
+        <div class="brand-name">WarungLedger</div>
+        <div class="brand-tag">by AppHub Nusantara</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="transactions">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span>Transaksi</span>
+      </a>
+      <a href="#" class="nav-item" data-page="finance">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="17" cy="15" r="1.5"/></svg>
+        <span>Keuangan</span>
+      </a>
+      <a href="#" class="nav-item" data-page="cashflow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>
+        <span>Arus Kas</span>
+      </a>
+      <a href="#" class="nav-item" data-page="reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span>Laporan</span>
+      </a>
+      <a href="#" class="nav-item" data-page="analysis">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+        <span>Analisis</span>
+      </a>
+      <a href="#" class="nav-item" data-page="debts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 8H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2z"/><path d="M2 12h20"/><circle cx="18" cy="16" r="1"/></svg>
+        <span>Utang &amp; Piutang</span>
+      </a>
+      <a href="#" class="nav-item" data-page="calendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+        <span>Kalender</span>
+      </a>
+      <a href="#" class="nav-item" data-page="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Pengaturan</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-text">Demo Version</div>
+      <div class="sidebar-footer-sub">AppHub Nusantara</div>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Buka menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="topbar-info">
+        <div class="topbar-business" id="topbar-business">WarungLedger</div>
+        <div class="topbar-date" id="topbar-date"></div>
+      </div>
+      <div class="topbar-actions">
+        <span class="demo-badge">DEMO</span>
+      </div>
+    </header>
+
+    <div class="page-container" id="page-container">
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="page-subtitle" id="dash-subtitle">Ringkasan keuangan usaha</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" id="dash-add-income">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Pemasukan</span>
+            </button>
+            <button class="btn btn-secondary" id="dash-add-expense">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+              <span>Pengeluaran</span>
+            </button>
+          </div>
+        </div>
+        <div class="stats-grid" id="dash-stats"></div>
+        <div class="dash-grid-2">
+          <div class="card chart-card">
+            <div class="card-header">
+              <h3>Perkembangan Keuangan</h3>
+              <select class="mini-select" id="dash-range">
+                <option value="7">7 Hari</option>
+                <option value="14">14 Hari</option>
+                <option value="30">30 Hari</option>
+              </select>
+            </div>
+            <div class="chart-wrap"><canvas id="chart-trend"></canvas></div>
+            <div class="watermark-inline">AppHub Nusantara • Demo</div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Perbandingan</h3></div>
+            <div class="chart-wrap"><canvas id="chart-compare"></canvas></div>
+          </div>
+        </div>
+        <div class="dash-grid-2">
+          <div class="card">
+            <div class="card-header"><h3>Aktivitas Terbaru</h3></div>
+            <div id="dash-recent"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Pengeluaran per Kategori</h3></div>
+            <div id="dash-categories"></div>
+          </div>
+        </div>
+        <div class="dashboard-watermark">
+          <span>WarungLedger · Demo</span>
+        </div>
+      </section>
+
+      <!-- TRANSAKSI -->
+      <section class="page" id="page-transactions">
+        <div class="page-header">
+          <div>
+            <h1>Transaksi</h1>
+            <p class="page-subtitle">Catat pemasukan dan pengeluaran usaha</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" id="tx-add-income">+ Pemasukan</button>
+            <button class="btn btn-secondary" id="tx-add-expense">+ Pengeluaran</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="filter-bar">
+            <input type="text" id="tx-search" class="filter-input" placeholder="Cari transaksi...">
+            <select id="tx-type-filter" class="filter-select">
+              <option value="all">Semua Jenis</option>
+              <option value="income">Pemasukan</option>
+              <option value="expense">Pengeluaran</option>
+            </select>
+            <select id="tx-category-filter" class="filter-select">
+              <option value="all">Semua Kategori</option>
+            </select>
+            <input type="date" id="tx-date-from" class="filter-input">
+            <input type="date" id="tx-date-to" class="filter-input">
+            <select id="tx-sort" class="filter-select">
+              <option value="date-desc">Terbaru</option>
+              <option value="date-asc">Terlama</option>
+              <option value="amount-desc">Nominal Terbesar</option>
+              <option value="amount-asc">Nominal Terkecil</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" id="tx-reset-filter">Reset</button>
+          </div>
+          <div id="tx-list"></div>
+        </div>
+      </section>
+
+      <!-- KEUANGAN -->
+      <section class="page" id="page-finance">
+        <div class="page-header">
+          <div>
+            <h1>Keuangan</h1>
+            <p class="page-subtitle">Ringkasan kondisi keuangan usaha</p>
+          </div>
+        </div>
+        <div class="stats-grid" id="fin-stats"></div>
+        <div class="card">
+          <div class="card-header"><h3>Riwayat Perubahan Saldo</h3></div>
+          <div id="fin-history"></div>
+        </div>
+        <div class="dash-grid-2">
+          <div class="card">
+            <div class="card-header"><h3>Ringkasan Harian</h3></div>
+            <div id="fin-daily"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Ringkasan Bulanan</h3></div>
+            <div id="fin-monthly"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ARUS KAS -->
+      <section class="page" id="page-cashflow">
+        <div class="page-header">
+          <div>
+            <h1>Arus Kas</h1>
+            <p class="page-subtitle">Penutupan kas harian dan riwayat</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" id="cf-open-close">Tutup Kas Hari Ini</button>
+          </div>
+        </div>
+        <div class="stats-grid" id="cf-stats"></div>
+        <div class="card">
+          <div class="card-header"><h3>Riwayat Penutupan Kas</h3></div>
+          <div id="cf-history"></div>
+        </div>
+      </section>
+
+      <!-- LAPORAN -->
+      <section class="page" id="page-reports">
+        <div class="page-header">
+          <div>
+            <h1>Laporan Keuangan</h1>
+            <p class="page-subtitle">Laporan harian, mingguan, dan bulanan</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="filter-bar">
+            <select id="rep-period" class="filter-select">
+              <option value="daily">Harian</option>
+              <option value="weekly">Mingguan</option>
+              <option value="monthly">Bulanan</option>
+            </select>
+            <input type="date" id="rep-date" class="filter-input">
+            <button class="btn btn-primary" id="rep-generate">Tampilkan</button>
+          </div>
+          <div id="rep-content"></div>
+        </div>
+      </section>
+
+      <!-- ANALISIS -->
+      <section class="page" id="page-analysis">
+        <div class="page-header">
+          <div>
+            <h1>Analisis Keuangan</h1>
+            <p class="page-subtitle">Insight otomatis dari data transaksi</p>
+          </div>
+        </div>
+        <div id="analysis-content"></div>
+      </section>
+
+      <!-- UTANG & PIUTANG -->
+      <section class="page" id="page-debts">
+        <div class="page-header">
+          <div>
+            <h1>Utang &amp; Piutang</h1>
+            <p class="page-subtitle">Fitur lanjutan untuk versi lengkap</p>
+          </div>
+        </div>
+        <div id="debts-content"></div>
+      </section>
+
+      <!-- KALENDER -->
+      <section class="page" id="page-calendar">
+        <div class="page-header">
+          <div>
+            <h1>Kalender Keuangan</h1>
+            <p class="page-subtitle">Aktivitas keuangan per tanggal</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="calendar-header">
+            <button class="btn btn-ghost btn-icon" id="cal-prev">←</button>
+            <h3 id="cal-month-label"></h3>
+            <button class="btn btn-ghost btn-icon" id="cal-next">→</button>
+          </div>
+          <div class="calendar-weekdays">
+            <div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div><div>Min</div>
+          </div>
+          <div id="cal-grid" class="calendar-grid"></div>
+          <div id="cal-detail" class="calendar-detail"></div>
+        </div>
+      </section>
+
+      <!-- PENGATURAN -->
+      <section class="page" id="page-settings">
+        <div class="page-header">
+          <div>
+            <h1>Pengaturan</h1>
+            <p class="page-subtitle">Kelola informasi usaha dan data aplikasi</p>
+          </div>
+        </div>
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-header"><h3>Informasi Usaha</h3></div>
+            <form id="settings-business-form">
+              <div class="form-group">
+                <label>Nama Usaha</label>
+                <input type="text" id="set-business-name" placeholder="Contoh: Warung Bu Sari">
+              </div>
+              <div class="form-group">
+                <label>Jenis Usaha</label>
+                <select id="set-business-type">
+                  <option value="sembako">Warung Sembako</option>
+                  <option value="makanan">Warung Makan &amp; Minuman</option>
+                  <option value="rumahan">Usaha Rumahan</option>
+                  <option value="toko">Toko Kecil</option>
+                  <option value="umum">Usaha Umum</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Nama Pemilik (opsional)</label>
+                <input type="text" id="set-owner-name" placeholder="Contoh: Sari">
+              </div>
+              <div class="form-group">
+                <label>Mata Uang</label>
+                <input type="text" value="Rupiah (IDR)" disabled>
+              </div>
+              <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Data Demo</h3></div>
+            <p class="card-desc">Data contoh bertanda DEMO membantu Anda melihat cara kerja WarungLedger. Hapus kapan saja.</p>
+            <button class="btn btn-outline-danger" id="set-clear-demo">Hapus Data Demo</button>
+            <hr>
+            <p class="card-desc">Hapus seluruh data transaksi, penutupan kas, dan pengaturan usaha.</p>
+            <button class="btn btn-danger" id="set-reset-all">Hapus Seluruh Data</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Tentang Aplikasi</h3></div>
+            <div class="about-list">
+              <div><span>Nama</span><strong>WarungLedger</strong></div>
+              <div><span>Versi</span><strong>Free Demo 1.0</strong></div>
+              <div><span>Pembuat</span><strong>AppHub Nusantara</strong></div>
+              <div><span>Penyimpanan</span><strong>LocalStorage Browser</strong></div>
+            </div>
+            <div class="demo-info-box">
+              <strong>Informasi Demo</strong>
+              <p>Website ini merupakan versi Preview/Demo. Data disimpan sementara di browser Anda. Tidak ada server, database permanen, maupun sinkronisasi antarperangkat.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="app-footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>WarungLedger</h4>
+          <p>Kelola Keuangan Usaha dengan Mudah.</p>
+          <p class="footer-desc">Aplikasi pembukuan digital untuk warung, toko, dan usaha kecil.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak</h4>
+          <p class="footer-desc">Ada bug atau ingin bekerja sama? Hubungi kami melalui:</p>
+          <a href="https://wa.me/6288970200455" target="_blank" rel="noopener">WhatsApp: +62 889-7020-0455</a>
+          <a href="mailto:apphubid@gmail.com">Gmail: apphubid@gmail.com</a>
+        </div>
+        <div class="footer-col">
+          <h4>Branding</h4>
+          <p>Website dibuat oleh <a href="#" class="link-strong" id="footer-apphub">AppHub Nusantara</a></p>
+          <p>Support: <a href="#" class="link-strong" id="footer-unknown">TheUnknownStory</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2024 WarungLedger · AppHub Nusantara · Demo Version</div>
+    </footer>
+
+  </main>
+</div>
+
+<!-- WELCOME MODAL -->
+<div class="modal" id="welcome-modal">
+  <div class="modal-backdrop"></div>
+  <div class="modal-content modal-md">
+    <div class="modal-header">
+      <h3>Selamat Datang di WarungLedger!</h3>
+    </div>
+    <div class="modal-body">
+      <p>Perlu diketahui bahwa website ini merupakan versi <strong>Preview/Demo</strong> yang dibuat oleh <strong>AppHub Nusantara</strong>.</p>
+      <p>Website ini belum menggunakan server maupun database permanen. Data yang kamu masukkan disimpan sementara di penyimpanan browser perangkatmu.</p>
+      <p>Beberapa fitur mungkin dibatasi untuk keperluan demonstrasi.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary btn-block" id="welcome-ok">Mengerti, Mulai Mencoba</button>
+    </div>
+  </div>
+</div>
+
+<!-- SETUP MODAL -->
+<div class="modal" id="setup-modal">
+  <div class="modal-backdrop"></div>
+  <div class="modal-content modal-md">
+    <div class="modal-header">
+      <h3>Atur Usaha Anda</h3>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc">Isi informasi usaha untuk memulai. Kategori transaksi akan menyesuaikan jenis usaha yang dipilih.</p>
+      <form id="setup-form">
+        <div class="form-group">
+          <label>Nama Usaha</label>
+          <input type="text" id="setup-name" placeholder="Contoh: Warung Bu Sari" required maxlength="60">
+        </div>
+        <div class="form-group">
+          <label>Jenis Usaha</label>
+          <select id="setup-type" required>
+            <option value="">Pilih jenis usaha</option>
+            <option value="sembako">Warung Sembako</option>
+            <option value="makanan">Warung Makan &amp; Minuman</option>
+            <option value="rumahan">Usaha Rumahan</option>
+            <option value="toko">Toko Kecil</option>
+            <option value="umum">Usaha Umum</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nama Pemilik (opsional)</label>
+          <input type="text" id="setup-owner" placeholder="Contoh: Sari" maxlength="60">
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary btn-block" id="setup-submit">Mulai Gunakan</button>
+    </div>
+  </div>
+</div>
+
+<!-- TRANSACTION MODAL -->
+<div class="modal" id="transaction-modal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-content modal-md">
+    <div class="modal-header">
+      <h3 id="tx-modal-title">Tambah Transaksi</h3>
+      <button class="modal-close" data-close>×</button>
+    </div>
+    <div class="modal-body">
+      <form id="tx-form">
+        <div class="type-toggle">
+          <button type="button" class="type-btn active" data-type="income">Pemasukan</button>
+          <button type="button" class="type-btn" data-type="expense">Pengeluaran</button>
+        </div>
+        <input type="hidden" id="tx-type">
+        <input type="hidden" id="tx-id">
+        <div class="form-group">
+          <label>Nama Transaksi</label>
+          <input type="text" id="tx-name" placeholder="Contoh: Penjualan hari ini" required maxlength="80">
+        </div>
+        <div class="form-group">
+          <label>Kategori</label>
+          <select id="tx-category" required></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nominal (Rp)</label>
+            <input type="number" id="tx-amount" placeholder="0" min="1" required>
+          </div>
+          <div class="form-group">
+            <label>Tanggal</label>
+            <input type="date" id="tx-date" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Metode Pembayaran</label>
+          <select id="tx-payment">
+            <option value="Cash">Cash</option>
+            <option value="Transfer">Transfer</option>
+            <option value="QRIS">QRIS</option>
+            <option value="E-Wallet">E-Wallet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Catatan (opsional)</label>
+          <textarea id="tx-note" rows="2" maxlength="200" placeholder="Catatan tambahan"></textarea>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close>Batal</button>
+      <button class="btn btn-primary" id="tx-save">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal" id="detail-modal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-content modal-sm">
+    <div class="modal-header">
+      <h3>Detail Transaksi</h3>
+      <button class="modal-close" data-close>×</button>
+    </div>
+    <div class="modal-body" id="detail-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close>Tutup</button>
+      <button class="btn btn-primary" id="detail-edit">Edit</button>
+    </div>
+  </div>
+</div>
+
+<!-- CASFLOW MODAL -->
+<div class="modal" id="cashflow-modal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-content modal-md">
+    <div class="modal-header">
+      <h3>Penutupan Kas</h3>
+      <button class="modal-close" data-close>×</button>
+    </div>
+    <div class="modal-body">
+      <div class="cashflow-summary" id="cf-modal-summary"></div>
+      <div class="form-group">
+        <label>Uang Tunai Aktual (Rp)</label>
+        <input type="number" id="cf-actual" min="0" placeholder="0" required>
+      </div>
+      <div class="form-group">
+        <label>Catatan (opsional)</label>
+        <textarea id="cf-note" rows="2" maxlength="200" placeholder="Catatan penutupan kas"></textarea>
+      </div>
+      <div class="cashflow-diff" id="cf-diff"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close>Batal</button>
+      <button class="btn btn-primary" id="cf-save">Simpan Penutupan</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal" id="confirm-modal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-content modal-sm">
+    <div class="modal-header">
+      <h3 id="confirm-title">Konfirmasi</h3>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-message"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close>Batal</button>
+      <button class="btn btn-danger" id="confirm-ok">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<!-- APPHUB MODAL -->
+<div class="modal" id="apphub-modal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-content modal-sm">
+    <div class="modal-header">
+      <h3>AppHub Nusantara</h3>
+      <button class="modal-close" data-close>×</button>
+    </div>
+    <div class="modal-body">
+      <p>Ingin membuat website seperti ini atau punya ide website yang lain?</p>
+      <p>Hubungi AppHub Nusantara untuk konsultasi.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close>Tutup</button>
+      <a href="https://wa.me/6288970200455" target="_blank" rel="noopener" class="btn btn-primary">Hubungi AppHub Nusantara</a>
+    </div>
+  </div>
+</div>
+
+<!-- YOUTUBE MODAL -->
+<div class="modal" id="youtube-modal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-content modal-sm">
+    <div class="modal-header">
+      <h3>Ikuti YouTube The Unknown Story</h3>
+      <button class="modal-close" data-close>×</button>
+    </div>
+    <div class="modal-body">
+      <p>Dukung kami dengan mengikuti channel YouTube <strong>The Unknown Story</strong>.</p>
+      <p>Terima kasih atas dukunganmu!</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close>Tutup</button>
+      <a href="https://youtube.com/@theunknownstoryid?si=GczFoRHxcqGIIIPw" target="_blank" rel="noopener" class="btn btn-primary">Kunjungi YouTube</a>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/finance.js"></script>
+<script src="assets/js/protection.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script src="assets/js/transactions.js"></script>
+<script src="assets/js/cashflow.js"></script>
+<script src="assets/js/reports.js"></script>
+<script src="assets/js/analysis.js"></script>
+<script src="assets/js/debts.js"></script>
+<script src="assets/js/calendar.js"></script>
+<script src="assets/js/settings.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
